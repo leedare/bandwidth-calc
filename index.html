@@ -765,17 +765,17 @@
         },
 
         Kbps: {
-          factor: 1024,
+          factor: 1000,
           name: "kilobits per second"
         },
 
         Mbps: {
-          factor: 1024 ** 2,
+          factor: 1000 ** 2,
           name: "megabits per second"
         },
 
         Gbps: {
-          factor: 1024 ** 3,
+          factor: 1000 ** 3,
           name: "gigabits per second"
         },
 
@@ -785,17 +785,17 @@
         },
 
         KBps: {
-          factor: 8 * 1024,
+          factor: 8 * 1000,
           name: "kilobytes per second"
         },
 
         MBps: {
-          factor: 8 * 1024 ** 2,
+          factor: 8 * 1000 ** 2,
           name: "megabytes per second"
         },
 
         TBps: {
-          factor: 8 * 1024 ** 3,
+          factor: 8 * 1000 ** 3,
           name: "terabytes per second"
         }
       },
@@ -1013,7 +1013,7 @@
 
         bits =
           dataValue *
-          UNITS.data[selected.data].factor;
+          UNITS.data[selected.data].factor * 8;
 
         bitsPerSecond =
           speedValue *
@@ -1028,7 +1028,7 @@
 
         bits =
           dataValue *
-          UNITS.data[selected.data].factor;
+          UNITS.data[selected.data].factor * 8;
 
         seconds =
           timeValue *
@@ -1083,7 +1083,7 @@
 
           element.textContent =
             formatNumber(
-              bits / definition.factor
+              bits / 8 / definition.factor
             );
 
         }
